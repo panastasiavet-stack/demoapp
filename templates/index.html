@@ -1,11 +1,8 @@
-<!doctype html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <title>DemoApp</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Главная — DemoApp{% endblock %}
+{% block content %}
+<section class="card">
     <h1>Главная страница</h1>
-    <p>Веб-приложение DemoApp.</p>
-</body>
-</html>
+    <p>Это главная страница веб-приложения DemoApp.</p>
+</section>
+{% endblock %}
