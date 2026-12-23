@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Профиль — DemoApp{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Профиль</h1>
+    {% if user %}
+    <p><span class="label">Имя:</span> {{ user.name }}</p>
+    <p><span class="label">Email:</span> {{ user.email }}</p>
+    {% else %}
+    <p>Вход не выполнен.</p>
+    {% endif %}
+</section>
+{% endblock %}
