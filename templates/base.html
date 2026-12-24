@@ -11,11 +11,17 @@
         <nav>
             <a href="{{ url_for('index') }}">Главная</a>
             <a href="{{ url_for('about') }}">О приложении</a>
+            {% if user %}
+            <a href="{{ url_for('profile') }}">Профиль</a>
+            <a class="btn" href="{{ url_for('logout') }}">Выйти</a>
+            {% else %}
+            <a class="btn" href="{{ url_for('login') }}">Войти через Google</a>
+            {% endif %}
         </nav>
     </header>
     <main class="page">
         {% block content %}{% endblock %}
     </main>
-    <footer class="foot">DemoApp</footer>
+    <footer class="foot">DemoApp · доступ только через VPN-туннель</footer>
 </body>
 </html>

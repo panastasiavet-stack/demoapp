@@ -3,11 +3,11 @@
 {% block content %}
 <section class="card">
     <h1>Профиль</h1>
-    {% if user %}
-    <p><span class="label">Имя:</span> {{ user.name }}</p>
-    <p><span class="label">Email:</span> {{ user.email }}</p>
-    {% else %}
-    <p>Вход не выполнен.</p>
-    {% endif %}
+    <div class="profile">
+        <p><span class="label">Имя:</span> {{ user.name }}</p>
+        <p><span class="label">Email:</span> {{ user.email }}</p>
+        <p><span class="label">Google ID:</span> {{ user.sub }}</p>
+        <p><span class="label">Провайдер:</span> Google (OAuth 2.0)</p>
+    </div>
 </section>
 {% endblock %}
