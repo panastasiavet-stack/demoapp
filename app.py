@@ -1,4 +1,5 @@
 import os
+from functools import wraps
 
 from authlib.integrations.flask_client import OAuth
 from dotenv import load_dotenv
@@ -19,6 +20,16 @@ oauth.register(
 )
 
 
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if "user" not in session:
+            return redirect(url_for("login"))
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
 @app.route("/")
 def index():
     return render_template("index.html", user=session.get("user"))
@@ -30,8 +41,9 @@ def about():
 
 
 @app.route("/profile")
+@login_required
 def profile():
-    return render_template("profile.html", user=session.get("user"))
+    return render_template("profile.html", user=session["user"])
 
 
 @app.route("/login")
