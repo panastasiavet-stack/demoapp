@@ -3,8 +3,6 @@
 Учебное веб-приложение (Flask) с доступом только через VPN (WireGuard)
 и авторизацией по стандарту OAuth 2.0 через Google.
 
-Разработчик: [panastasiavet-stack](https://github.com/panastasiavet-stack)
-
 ## Страницы приложения
 
 - `/` — главная
